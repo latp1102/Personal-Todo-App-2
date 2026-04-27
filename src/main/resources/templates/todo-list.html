@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<table class="table">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Content</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="todo : ${todos}">
+        <td th:text="${todo.id}"></td>
+        <td th:text="${todo.content}"></td>
+        <td th:text="${todo.dueDate}"></td>
+        <td th:text="${todo.status}"></td>
+        <td th:text="${todo.priority}"></td>
+        <td>
+            <a th:href="@{/todos/edit/{id}(id=${todo.id})}">Edit</a>
+            <a th:href="@{/todos/delete/{id}(id=${todo.id})}">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
